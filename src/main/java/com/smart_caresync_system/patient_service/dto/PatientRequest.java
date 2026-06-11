@@ -11,7 +11,6 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class PatientRequest {
@@ -22,7 +21,7 @@ public class PatientRequest {
     @NotBlank(message = "{surname.required}")
     private String surname;
 
-    @Size(min = 16, max = 16, message = "{ssn.invalid}")
+    @Size(min = 16, max = 16, message = "{ssn.length}")
     @Pattern(regexp = "^[A-Z]{6}\\d{2}[A-EHLMPR-T]{1}\\d{2}[A-Z]{1}\\d{3}[A-Z]{1}$", message = "{ssn.invalid}")
     private String ssn;
 

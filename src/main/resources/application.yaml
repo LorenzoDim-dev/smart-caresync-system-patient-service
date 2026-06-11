@@ -18,7 +18,41 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+  kafka:
+    bootstrap-servers: localhost:29092
+
+    consumer:
+      group-id: patient-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        default.type: com.smart_caresync_system.doctor_service.config.kafka.event.AppointmentScheduledEvent
+        spring.json.trusted.packages: "com.smart_caresync_system.doctor_service, com.smart_caresync_system.doctor_service.config.kafka.event"
+        spring.json.use.type.headers: false
+
+  application:
+    name: patient-service
+
 server:
   port: 8080
 
 kind: Application
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+
+
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+#
+#      properties:
+#        spring.json.use.type.headers: false
+#        spring.json.trusted.packages: "*"
+#        spring.json.value.default.type: com.smart_caresync_system.patient_service.config.kafka.event.AppointmentScheduledEvent

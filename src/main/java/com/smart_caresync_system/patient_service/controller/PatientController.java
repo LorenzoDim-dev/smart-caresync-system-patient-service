@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Tag(name = "Patient Controller", description = " APIs for managing patients")
-@RequestMapping(RestApiPath.PATIENTS)
+@RequestMapping(RestApiPath.PATIENT)
 public interface PatientController {
 
     @Operation(summary = "Create a new patient",

@@ -10,7 +10,6 @@ import java.time.LocalDate;
 @Table(name = "patients")
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Patient {

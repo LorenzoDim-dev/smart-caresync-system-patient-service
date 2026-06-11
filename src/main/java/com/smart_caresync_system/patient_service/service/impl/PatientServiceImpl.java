@@ -35,7 +35,7 @@ public class PatientServiceImpl implements PatientService {
             Patient patient = patientMapper.toEntity(request);
             patient.setStatus(PatientStatus.ACTIVE);
             return patientMapper.toResponse(patientRepository.save(patient));
-        } else throw new PatientAlreadyExistsException("Ssn already exists");
+        } else throw new PatientAlreadyExistsException("Doctor already exists");
     }
 
     @Override
